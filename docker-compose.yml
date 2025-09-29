@@ -1,0 +1,12 @@
+services:
+  featurecounts-app:
+    container_name: featurecounts-app
+    image: featurecounts-app-ref
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    working_dir: /app
+    env_file:
+      - dev.env
+    volumes:
+      - ./data:/app/data
